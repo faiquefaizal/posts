@@ -15,7 +15,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => PostBloc(PostsRepository()),
+      // Initialize the Bloc and inject the Repository dependency.
+      // Cascade operator (..) is used to trigger the initial data fetch immediately.
+      create: (context) => PostBloc(PostsRepository())..add(LoadInitialPost()),
       child: MaterialApp(theme: AppTheme.lightTheme, home: PostScreen()),
     );
   }

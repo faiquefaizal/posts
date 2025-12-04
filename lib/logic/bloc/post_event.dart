@@ -3,7 +3,7 @@ part of 'post_bloc.dart';
 @immutable
 sealed class PostEvent {}
 
-final class LoadIntialPost extends PostEvent {}
+final class LoadInitialPost extends PostEvent {}
 
 final class LoadNextMore extends PostEvent {}
 

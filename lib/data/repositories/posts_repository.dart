@@ -10,7 +10,7 @@ class PostsRepository {
     final url = Uri.parse("$_baseUrl/posts?_page=$page&_limit=20");
     final response = await http.get(url);
     if (response.statusCode == 200) {
-      List<Map<String, String>> jsonDataList = jsonDecode(response.body);
+      List<dynamic> jsonDataList = jsonDecode(response.body);
       log(jsonDataList.toString());
       return jsonDataList.map((data) => PostModel.fromJson(data)).toList();
     } else {

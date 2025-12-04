@@ -5,8 +5,12 @@ class PostModel extends Equatable {
   final String title;
   final String body;
   const PostModel({required this.id, required this.title, required this.body});
-  factory PostModel.fromJson(Map<String, String> map) {
-    return PostModel(id: map["id"]!, body: map["body"]!, title: map["title"]!);
+  factory PostModel.fromJson(Map<String, dynamic> map) {
+    return PostModel(
+      id: map["id"].toString(),
+      title: map["title"].toString(),
+      body: map["body"].toString(),
+    );
   }
 
   @override
